@@ -5,14 +5,15 @@ const KEY = 'slsql:v1:progress';
 interface Progress {
   solved: Record<string, true>;
   drafts: Record<string, string>; // dile göre son yazılan sorgu: "tr:1-2" → "SELECT …"
+  hints: Record<string, true>; // ipucu açılmış alıştırmalar (ders sonu özetinde dürüstçe gösterilir)
 }
 
 function read(): Progress {
   try {
     const p = JSON.parse(localStorage.getItem(KEY) || '{}');
-    return { solved: p.solved ?? {}, drafts: p.drafts ?? {} };
+    return { solved: p.solved ?? {}, drafts: p.drafts ?? {}, hints: p.hints ?? {} };
   } catch {
-    return { solved: {}, drafts: {} };
+    return { solved: {}, drafts: {}, hints: {} };
   }
 }
 
@@ -42,4 +43,15 @@ export function saveDraft(lang: string, id: string, sql: string) {
 
 export function solvedIds(): string[] {
   return Object.keys(read().solved);
+}
+
+export function markHint(id: string) {
+  const p = read();
+  if (p.hints[id]) return;
+  p.hints[id] = true;
+  write(p);
+}
+
+export function hintIds(): string[] {
+  return Object.keys(read().hints);
 }

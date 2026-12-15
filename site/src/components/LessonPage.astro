@@ -33,6 +33,14 @@ const next = items[idx + 1];
       <p class="eyebrow">{t(lang, 'nav.lesson')} {d.number}</p>
       <h1>{d.title}</h1>
       {d.description && <p class="lede">{d.description}</p>}
+      {d.exercises.length > 0 && (
+        <ol class="steps" aria-label={t(lang, 'steps.label')}>
+          <li class="steps-label" aria-hidden="true">{t(lang, 'steps.label')}:</li>
+          {d.exercises.map((ex, i) => (
+            <li><a href={`#ex-${ex.id}`} data-step={ex.id} aria-label={`${t(lang, 'exercise')} ${i + 1}`}>{i + 1}</a></li>
+          ))}
+        </ol>
+      )}
     </header>
 
     <div class="lesson-grid">
@@ -46,6 +54,18 @@ const next = items[idx + 1];
             <span class="progress" data-progress></span>
           </div>
           {d.exercises.map((ex, i) => <Exercise lang={lang} index={i + 1} ex={ex} />)}
+        </section>
+
+        <section class="recap" data-recap aria-live="polite"
+          data-title={t(lang, 'recap.title')} data-title-done={t(lang, 'recap.titleDone', { n: d.number })}>
+          <h2 data-recap-title>{t(lang, 'recap.title')}</h2>
+          <div class="recap-grid">
+            <div class="recap-tile"><b data-recap-solved>0/{d.exercises.length}</b>{t(lang, 'recap.solved')}</div>
+            <div class="recap-tile"><b data-recap-hints>0</b>{t(lang, 'recap.hints')}</div>
+          </div>
+          <p class="recap-next">
+            {next ? <>{t(lang, 'recap.next')}: <a href={lessonUrl(lang, next.slug)}>{next.title} →</a></> : t(lang, 'recap.last')}
+          </p>
         </section>
 
         {(prev || next) && <nav class="pager" aria-label={t(lang, 'nav.lessons')}>

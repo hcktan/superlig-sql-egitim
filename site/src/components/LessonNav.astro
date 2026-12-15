@@ -1,38 +1,51 @@
 ---
 import { t, lessonUrl, type Lang } from '../i18n/ui';
 import { navItems } from '../lib/lessons';
+import { groupBySection } from '../lib/sections';
 
 interface Props { lang: Lang; current?: number }
 const { lang, current } = Astro.props;
 const items = await navItems(lang);
+const groups = groupBySection(items);
+const activeCount = items.filter((i) => i.active).length;
 ---
 <nav id="lesson-nav" class="lesson-nav" aria-label={t(lang, 'nav.lessons')}>
-  <div class="lesson-nav-head">
-    <h2>{t(lang, 'nav.lessons')}</h2>
-    <button type="button" class="icon-btn nav-close" data-nav-close aria-label={t(lang, 'nav.close')}>✕</button>
-  </div>
-  <ol>
-    {items.map((it) => (
-      <li>
-        {it.active ? (
-          <a
-            href={lessonUrl(lang, it.slug)}
-            class:list={['nav-item', { 'is-current': it.number === current }]}
-            aria-current={it.number === current ? 'page' : undefined}
-            data-ex-ids={it.exerciseIds.join(',')}
-          >
-            <span class="nav-num">{it.number}</span>
-            <span class="nav-title">{it.title}</span>
-            <span class="nav-check" aria-hidden="true">✓</span>
-          </a>
-        ) : (
-          <span class="nav-item is-locked" aria-disabled="true">
-            <span class="nav-num">{it.number}</span>
-            <span class="nav-title">{it.title}</span>
-            <span class="nav-soon">{t(lang, 'nav.soon')}</span>
-          </span>
-        )}
-      </li>
+  <div class="lesson-nav-scroll">
+    <div class="lesson-nav-head">
+      <h2>{t(lang, 'nav.lessons')}</h2>
+      <button type="button" class="icon-btn nav-close" data-nav-close aria-label={t(lang, 'nav.close')}>✕</button>
+    </div>
+    {groups.map((g) => (
+      <>
+        <p class="nav-section">{t(lang, g.key)}</p>
+        <ol>
+          {g.items.map((it) => (
+            <li>
+              {it.active ? (
+                <a
+                  href={lessonUrl(lang, it.slug)}
+                  class:list={['nav-item', { 'is-current': it.number === current }]}
+                  aria-current={it.number === current ? 'page' : undefined}
+                  data-ex-ids={it.exerciseIds.join(',')}
+                >
+                  <span class="nav-num"><span>{it.number}</span></span>
+                  <span class="nav-title">{it.title}</span>
+                </a>
+              ) : (
+                <span class="nav-item is-locked" aria-disabled="true">
+                  <span class="nav-num"><span>{it.number}</span></span>
+                  <span class="nav-title">{it.title}</span>
+                  <span class="nav-soon">{t(lang, 'nav.soon')}</span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </>
     ))}
-  </ol>
+  </div>
+  <div class="nav-foot" data-course-progress data-total={activeCount} data-template={t(lang, 'course.progress')}>
+    <span data-course-text>{t(lang, 'course.progress', { done: 0, total: activeCount })}</span>
+    <div class="meter" aria-hidden="true"><span data-course-meter></span></div>
+  </div>
 </nav>

@@ -2,29 +2,117 @@
 import Base from '../layouts/Base.astro';
 import { t, lessonUrl, homeUrl, otherLang, type Lang } from '../i18n/ui';
 import { navItems } from '../lib/lessons';
+import { groupBySection, sections } from '../lib/sections';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const items = await navItems(lang);
+const groups = groupBySection(items);
 const first = items.find((i) => i.active);
+
+// ---- Taktik tahtası: dersler silik bir saha çizimi üzerinde, birbirine "pas veren" düğümler.
+// Koordinatlar 900×300'lük bir tahtaya göre. Son bölüm (proje) sağdaki ceza sahasında bayrakla gösterilir.
+const W = 900;
+const H = 300;
+const ys = [150, 78, 158, 228, 140, 72, 200, 96, 214, 120, 222, 100, 180];
+const lessons = items.filter((i) => i.number < sections[2].from);
+const project = items.filter((i) => i.number >= sections[2].from);
+const step = (765 - 115) / Math.max(lessons.length - 1, 1);
+const nodes = [
+  ...lessons.map((it, i) => ({ it, x: 115 + i * step, y: ys[i % ys.length], flag: false })),
+  ...project.map((it, i) => ({ it, x: 845, y: 150 + i * 60, flag: true })),
+];
+const segs = nodes.slice(1).map((n, i) => ({ from: nodes[i], to: n }));
+const half = (nodes.find((n) => n.it.number === sections[1].from)?.x ?? 450) - step / 2;
+const label = (it: (typeof items)[number]) => `${t(lang, 'nav.lesson')} ${it.number} · ${it.title}`;
 ---
 <Base lang={lang} title={t(lang, 'site.title')} description={t(lang, 'site.tagline')} altUrl={homeUrl(otherLang(lang))}>
-  <section class="hero">
-    <h1>{t(lang, 'site.title')}</h1>
-    <p class="lede">{t(lang, 'site.tagline')}</p>
-    {first && <a class="btn btn-primary btn-lg" href={lessonUrl(lang, first.slug)}>{t(lang, 'nav.start')} →</a>}
-  </section>
-  <ol class="course-list">
-    {items.map((it) => (
-      <li class:list={[{ 'is-locked': !it.active }]}>
-        {it.active ? (
-          <a href={lessonUrl(lang, it.slug)} data-ex-ids={it.exerciseIds.join(',')}>
-            <span class="nav-num">{it.number}</span><span>{it.title}</span><span class="nav-check" aria-hidden="true">✓</span>
-          </a>
-        ) : (
-          <span><span class="nav-num">{it.number}</span><span>{it.title}</span><span class="nav-soon">{t(lang, 'nav.soon')}</span></span>
-        )}
-      </li>
-    ))}
-  </ol>
+  <div class="home" data-home data-continue={t(lang, 'nav.continue')} data-next-label={t(lang, 'recap.next')}>
+    <section class="hero">
+      <h1>{t(lang, 'site.title')}</h1>
+      <p class="lede">{t(lang, 'site.tagline')}</p>
+      {first && <a class="btn btn-primary btn-lg" href={lessonUrl(lang, first.slug)} data-continue-btn>{t(lang, 'nav.start')} →</a>}
+    </section>
+
+    <figure class="board-wrap">
+      <div class="board">
+        <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={t(lang, 'map.label')}>
+          <g class="chalk" aria-hidden="true">
+            <rect x="10" y="10" width={W - 20} height={H - 20} rx="6" />
+            <line x1={half} y1="10" x2={half} y2={H - 10} />
+            <circle cx={half} cy={H / 2} r="46" />
+            <rect x="10" y="85" width="70" height="130" />
+            <rect x={W - 80} y="85" width="70" height="130" />
+          </g>
+          <g aria-hidden="true">
+            {segs.map((s) => (
+              <line class="seg" data-seg-from={s.from.it.number} x1={s.from.x} y1={s.from.y} x2={s.to.x} y2={s.to.y} />
+            ))}
+          </g>
+          <text class="half-label" x={(10 + half) / 2} y={H - 22} text-anchor="middle" aria-hidden="true">{t(lang, 'section.half1').toUpperCase()}</text>
+          <text class="half-label" x={(half + W - 80) / 2} y={H - 22} text-anchor="middle" aria-hidden="true">{t(lang, 'section.half2').toUpperCase()}</text>
+          {nodes.map((n) => {
+            const shape = n.flag ? (
+              <>
+                <rect x={n.x - 22} y={n.y - 22} width="44" height="44" rx="9" />
+                <text x={n.x} y={n.y}>⚑</text>
+              </>
+            ) : (
+              <>
+                <circle class="halo" cx={n.x} cy={n.y} r="25" />
+                <circle cx={n.x} cy={n.y} r="17" />
+                <circle class="ring" cx={n.x} cy={n.y} r="17" style="stroke-dasharray: 0 200" />
+                <text x={n.x} y={n.y}>{n.it.number}</text>
+              </>
+            );
+            return n.it.active ? (
+              <a class="map-node" href={lessonUrl(lang, n.it.slug)} data-ex-ids={n.it.exerciseIds.join(',')} data-num={n.it.number} data-title={n.it.title} aria-label={label(n.it)}>
+                <title>{label(n.it)}</title>
+                {shape}
+              </a>
+            ) : (
+              <g class="map-node is-locked" aria-label={`${label(n.it)} (${t(lang, 'nav.soon')})`} role="img">
+                <title>{`${label(n.it)} (${t(lang, 'nav.soon')})`}</title>
+                {shape}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+      <figcaption class="board-foot">
+        <span class="legend">
+          <span><i class="l-done"></i>{t(lang, 'map.done')}</span>
+          <span><i class="l-started"></i>{t(lang, 'map.started')}</span>
+          <span><i></i>{t(lang, 'map.todo')}</span>
+          <span>⚑ {t(lang, 'map.project')}</span>
+        </span>
+        <span data-next-text></span>
+      </figcaption>
+    </figure>
+
+    <div class="home-groups">
+      {groups.map((g) => (
+        <section>
+          <h2>{t(lang, g.key)}</h2>
+          <ol class="course-list">
+            {g.items.map((it) => (
+              <li>
+                {it.active ? (
+                  <a class="nav-item" href={lessonUrl(lang, it.slug)} data-ex-ids={it.exerciseIds.join(',')}>
+                    <span class="nav-num"><span>{it.number}</span></span><span>{it.title}</span>
+                  </a>
+                ) : (
+                  <span class="nav-item is-locked">
+                    <span class="nav-num"><span>{it.number}</span></span><span>{it.title}</span>
+                    <span class="nav-soon">{t(lang, 'nav.soon')}</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </div>
+  <script>import '../scripts/home';</script>
 </Base>

@@ -12,8 +12,10 @@
   },
   "dependencies": {
     "@codemirror/lang-sql": "^6.10.0",
+    "@codemirror/language": "^6.13.1",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "^1.2.5",
     "astro": "^7.5.1",
     "codemirror": "^6.0.2",
     "sql.js": "^1.17.0"

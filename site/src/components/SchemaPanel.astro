@@ -8,7 +8,7 @@ const { lang } = Astro.props;
   <div class="schema-body" data-schema-body aria-live="polite">{t(lang, 'schema.loading')}</div>
 </details>
 <script>
-  // Dar ekranda panel kapalı başlasın.
+  // Panel yan sütunda değil de dersin üstündeyken kapalı başlasın; açıkken dersin önünü kapatıyor.
   const d = document.querySelector<HTMLDetailsElement>('.schema-panel');
-  if (d && window.matchMedia('(max-width: 959px)').matches) d.open = false;
+  if (d && window.matchMedia('(max-width: 1199px)').matches) d.open = false;
 </script>

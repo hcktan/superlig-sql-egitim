@@ -3,15 +3,42 @@ import { EditorView, basicSetup } from 'codemirror';
 import { keymap, placeholder } from '@codemirror/view';
 import { Compartment, Prec } from '@codemirror/state';
 import { sql, SQLite } from '@codemirror/lang-sql';
+import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
+import { tags } from '@lezer/highlight';
 import type { Database } from 'sql.js';
 import { loadDatabase, readSchema, runQuery, sampleNote, type ResultSet, type TableInfo } from './engine';
 import { compareResults, type CheckOutcome } from './check';
 import { explainError } from './errors';
-import { getDraft, isSolved, markSolved, saveDraft, solvedIds } from './progress';
+import { getDraft, hintIds, isSolved, markHint, markSolved, saveDraft, solvedIds } from './progress';
 import { fill, type UIKey } from '../i18n/ui';
 import { markNav } from './nav';
 
 const MAX_ROWS = 200;
+
+// Editör renkleri CSS değişkenlerinden gelir; böylece açık/koyu tema geçişinde editör de kendiliğinden değişir.
+const editorTheme = EditorView.theme({
+  '&': { color: 'var(--ink)', backgroundColor: 'var(--card)' },
+  '.cm-content': { caretColor: 'var(--ink)' },
+  '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--ink)' },
+  '.cm-gutters': { backgroundColor: 'var(--code)', color: 'var(--faint)', borderRight: '1px solid var(--line)' },
+  '.cm-activeLine, .cm-activeLineGutter': { backgroundColor: 'var(--active-line)' },
+  '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection':
+    { backgroundColor: 'var(--sel) !important' },
+  '.cm-placeholder': { color: 'var(--faint)' },
+  '&.cm-focused .cm-matchingBracket': { backgroundColor: 'var(--acc-bg)', outline: '1px solid var(--acc-line)' },
+  '.cm-tooltip': { backgroundColor: 'var(--card)', color: 'var(--ink)', border: '1px solid var(--line-strong)', borderRadius: '8px' },
+  '.cm-tooltip-autocomplete > ul > li[aria-selected]': { backgroundColor: 'var(--acc)', color: 'var(--acc-ink)' },
+  '.cm-completionDetail': { color: 'var(--faint)' },
+});
+const editorHighlight = syntaxHighlighting(
+  HighlightStyle.define([
+    { tag: [tags.keyword, tags.operatorKeyword], color: 'var(--kw)', fontWeight: '700' },
+    { tag: [tags.string, tags.special(tags.string)], color: 'var(--str)' },
+    { tag: [tags.number, tags.bool, tags.null], color: 'var(--num)' },
+    { tag: tags.comment, color: 'var(--faint)', fontStyle: 'italic' },
+    { tag: [tags.typeName, tags.standard(tags.name)], color: 'var(--num)' },
+  ]),
+);
 
 const root = document.querySelector<HTMLElement>('[data-lesson]');
 if (root) init(root);
@@ -33,6 +60,8 @@ function init(root: HTMLElement) {
       extensions: [
         Prec.highest(keymap.of([{ key: 'Mod-Enter', run: () => (onRun(), true) }])),
         basicSetup,
+        editorTheme,
+        editorHighlight,
         sqlLang.of(sql({ dialect: SQLite, upperCaseKeywords: true })),
         placeholder(t('exercise.placeholder')),
         EditorView.lineWrapping,
@@ -177,6 +206,15 @@ function init(root: HTMLElement) {
     );
     ex.querySelector('[data-check]')!.addEventListener('click', check);
 
+    // İpucunun açıldığını kaydet: ders sonu özetinde dürüstçe gösterilir.
+    const hint = ex.querySelector<HTMLDetailsElement>('details.hint');
+    hint?.addEventListener('toggle', () => {
+      if (hint.open) {
+        markHint(id);
+        updateProgress();
+      }
+    });
+
     const solBtn = ex.querySelector<HTMLButtonElement>('[data-show-solution]')!;
     const solBox = ex.querySelector<HTMLElement>('[data-solution-box]')!;
     solBtn.addEventListener('click', () => {
@@ -210,6 +248,21 @@ function init(root: HTMLElement) {
     if (counter && exIds.length)
       counter.textContent = t('progress.done', { done: exIds.filter((i) => solved.has(i)).length, total: exIds.length });
     markNav(solved);
+
+    // Başlık altındaki alıştırma adımları
+    for (const a of document.querySelectorAll<HTMLElement>('[data-step]')) a.classList.toggle('is-solved', solved.has(a.dataset.step!));
+
+    // Ders sonu özeti: yalnızca olgular (çözülen sayısı, ipucu açılan sayısı)
+    const recap = document.querySelector<HTMLElement>('[data-recap]');
+    if (recap && exIds.length) {
+      const nSolved = exIds.filter((i) => solved.has(i)).length;
+      const hints = new Set(hintIds());
+      const done = nSolved === exIds.length;
+      recap.classList.toggle('is-done', done);
+      recap.querySelector('[data-recap-title]')!.textContent = done ? recap.dataset.titleDone! : recap.dataset.title!;
+      recap.querySelector('[data-recap-solved]')!.textContent = `${nSolved}/${exIds.length}`;
+      recap.querySelector('[data-recap-hints]')!.textContent = String(exIds.filter((i) => hints.has(i)).length);
+    }
   }
   updateProgress();
 
