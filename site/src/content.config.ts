@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 // İçerik klasörü. Dersler ileride depo kökündeki `content/` klasörüne taşınacaksa
 // sadece bu satırı '../content' yapmak yeterli.
-const CONTENT_DIR = './src/content';
+const CONTENT_DIR = '../content';
 
 const exercise = z.object({
   id: z.string(), // dil bağımsız kimlik; ilerleme bununla kaydedilir (ör. "1-1")

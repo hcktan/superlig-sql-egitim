@@ -29,7 +29,8 @@ Her oturum yalnızca kendi klasöründe yazar; başka klasöre dokunmaz.
 |---|---|
 | `data/` | Veri hazırlığı oturumu |
 | `site/` | Site / prototip oturumu |
-| `content/` | İçerik (ders yazımı) oturumları |
+| `content/lessons/` | İçerik (ders yazımı) oturumları; her oturum yalnızca kendisine verilen ders dosyalarına yazar |
+| `content/curriculum.json`, `content/YAZIM_KILAVUZU.md` | Proje yöneticisi |
 | `CLAUDE.md`, kök dosyalar | Proje yöneticisi |
 
 ## Çalışma kuralları
