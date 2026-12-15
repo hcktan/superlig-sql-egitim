@@ -19,7 +19,7 @@ SQLBolt tarzı kısa dersler ve alıştırmalar; tüm dersler tek veri setini ku
 - `maclar` sütunları: `mac_id, tarih (YYYY-AA-GG), sezon ('1958-59'), hafta, ev_sahibi, deplasman, ev_gol, dep_gol, ev_gol_iy, dep_gol_iy, ev_kirmizi, dep_kirmizi, seyircili (0/1), tarafsiz_saha (0/1)`. Toplam gol, gol farkı, sonuç gibi türetilmiş sütunlar YOK (derslerin konusu).
 - JOIN takım adıyla yapılır: `maclar.ev_sahibi = takimlar.ad`.
 - Proje bölümü Fenerbahçe üzerinden kurgulanır.
-- Teknik: statik site, Astro, sql.js (tarayıcıda SQLite), CodeMirror, ilerleme localStorage'da. Barındırma henüz karara bağlanmadı.
+- Teknik: statik site, Astro, sql.js (tarayıcıda SQLite), CodeMirror, ilerleme localStorage'da. Barındırma: GitHub Pages (https://hcktan.github.io/superlig-sql-egitim/), `main`'e her gönderimde `.github/workflows/deploy.yml` otomatik yayınlar; testler geçmezse yayın çıkmaz.
 
 ## Klasörler ve sahiplik
 
