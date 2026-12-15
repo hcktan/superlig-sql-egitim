@@ -50,7 +50,7 @@ gösterir. Kullanabileceğin işaretler: `+` toplama, `-` çıkarma, `*` çarpma
 Bir uyarı: iki tam sayıyı böldüğünde sonuç da tam sayı olur. `7 / 2` sonucu `3` verir, `3.5`
 değil. Ondalıklı sonuç istiyorsan sayılardan birini ondalıklı yaz: `7 / 2.0`.
 
-Hesaba giren değerlerden biri boşsa (NULL) sonuç da boş olur. `maclar` tablosunda boş değer yok
+Hesaba giren değerlerden biri boşsa (NULL) sonuç da boş olur. Bu derste kullandığımız `maclar` sütunlarında boş değer yok
 ama `takimlar` tablosunda var: kuruluş yılı boş olan bir takım için `2020 - kurulus_yili` hesabı
 da boş çıkar.
 

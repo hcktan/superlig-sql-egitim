@@ -51,9 +51,9 @@ exercises:
     ordered: true
 ---
 
-Ligde 50'den fazla sezon geçirmiş kaç takım var? Ders 8'de her takım için sezon
+Ligde en az 50 sezon geçirmiş kaç takım var? Ders 8'de her takım için sezon
 sayısını bulmayı öğrendin. Şimdi bu listeyi süzmek istiyorsun: yalnızca sezon sayısı
-50'yi geçenler. İlk akla gelen `WHERE`, ama işe yaramaz.
+en az 50 olanlar. İlk akla gelen `WHERE`, ama işe yaramaz.
 
 ## WHERE neden olmuyor?
 
