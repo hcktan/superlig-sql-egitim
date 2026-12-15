@@ -28,8 +28,10 @@ Bütün dersler aynı sesle yazılır. İki ayrı oturum yazıyor; bu kılavuz o
 
 - 62 sezon: 1958-59 ile 2019-20. 1958-59 eksik (114 maç). 2020-21 ve sonrası yok.
 - 72 takım. `takimlar.renkler` 72 takımın 60'ında boş (NULL); `sehir` ve `kurulus_yili` birkaç takımda boş.
-- Birkaç maçta ilk yarı golleri bilinmiyor (NULL).
-- `seyircili = 0` sadece pandemi değil; 1986'dan beri ceza nedeniyle seyircisiz oynanan maçları da kapsar. 2019-20'de 82 seyircisiz maç var.
+- 9 maçta ilk yarı golleri bilinmiyor (NULL): ham veride ilk yarı golü maç sonundan fazlaydı.
+- `seyircili = 0`: 245 maç. 82'si 13 Mart 2020 ve sonrası (pandemi, kaynak: Vikipedi 2019-20 Süper Lig). Kalan 163 maç 1986-87..2017-18 arasında; nedenleri veride yok ve kaynakla doğrulanmadı. "Ceza maçı" diye yazmayın; "diğer seyircisiz maçlar" deyin.
+- `IS NULL` ilk kez Ders 10'da; `ROUND`, `COUNT(DISTINCT …)` Ders 7'de öğretiliyor.
+- CASE alıştırmalarında cevap metin olarak karşılaştırılır (`'G'`, `'B'`, `'M'`). İngilizce sürümde etiketler İngilizceye uyarlanmalı (`'W'`, `'D'`, `'L'`) ve görev metninde açıkça yazılmalı.
 - Takım adları veri setindeki dönemin adlarıdır; kulüp ad değişiklikleri birleştirilmemiştir.
 - Puan sistemi (galibiyete 2 → 3 puan) değişti; geçiş sezonunu kaynakla (bağlantı vererek) doğrulamadan kullanmayın.
 

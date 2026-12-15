@@ -55,8 +55,8 @@ MATCH_COLUMNS = [
     ("deplasman", "away_team", "TEXT NOT NULL"),
     ("ev_gol", "home_goals", "INTEGER NOT NULL"),
     ("dep_gol", "away_goals", "INTEGER NOT NULL"),
-    ("ev_gol_iy", "home_goals_ht", "INTEGER NOT NULL"),
-    ("dep_gol_iy", "away_goals_ht", "INTEGER NOT NULL"),
+    ("ev_gol_iy", "home_goals_ht", "INTEGER"),
+    ("dep_gol_iy", "away_goals_ht", "INTEGER"),
     ("ev_kirmizi", "home_red", "INTEGER NOT NULL"),
     ("dep_kirmizi", "away_red", "INTEGER NOT NULL"),
     ("seyircili", "has_fans", "INTEGER NOT NULL"),
@@ -177,6 +177,12 @@ def build_matches(raw_rows, name_map):
             "tarafsiz_saha": int(r["neutral"]),
         })
     # Önce tarih, sonra ham dosyadaki sıra.
+    # Tutarsız ilk yarı skoru (ilk yarı golü maç sonu golünden fazla) ham veri hatasıdır:
+    # ilk yarı golleri NULL yapılır, maç satırı korunur.
+    for m in kept:
+        if m["ev_gol_iy"] > m["ev_gol"] or m["dep_gol_iy"] > m["dep_gol"]:
+            m["ev_gol_iy"] = m["dep_gol_iy"] = None
+            m["_iy_null"] = True
     kept.sort(key=lambda m: (m["tarih"], m["_sira"]))
     for i, m in enumerate(kept, start=1):
         m["mac_id"] = i
@@ -318,8 +324,14 @@ def validate(raw_rows, name_map, tr_path, en_path):
         c.check(q1(tr, f"SELECT COUNT(*) FROM maclar WHERE {col} NOT IN (0,1)") == 0, f"{col} yalnızca 0/1")
     c.check(q1(tr, """SELECT COUNT(*) FROM maclar WHERE MIN(ev_gol,dep_gol,ev_gol_iy,dep_gol_iy,
                      ev_kirmizi,dep_kirmizi) < 0""") == 0, "negatif sayı yok")
-    n = q1(tr, "SELECT COUNT(*) FROM maclar WHERE ev_gol_iy > ev_gol OR dep_gol_iy > dep_gol")
-    c.log(f"  bilgi: ilk yarı golü maç sonu golünden fazla olan maç: {n} (ham veride de böyle; hükmen sonuç olabilir)")
+    c.check(q1(tr, "SELECT COUNT(*) FROM maclar WHERE ev_gol_iy > ev_gol OR dep_gol_iy > dep_gol") == 0,
+            "ilk yarı golü maç sonu golünden fazla olan maç kalmadı")
+    nulls = list(tr.execute("SELECT mac_id, tarih, ev_sahibi, ev_gol, dep_gol, deplasman FROM maclar WHERE ev_gol_iy IS NULL OR dep_gol_iy IS NULL"))
+    c.check(all(q1(tr, "SELECT (ev_gol_iy IS NULL) = (dep_gol_iy IS NULL) FROM maclar WHERE mac_id=?", r[0]) for r in nulls),
+            "ilk yarı golleri çift olarak NULL")
+    c.log(f"  ilk yarı golleri NULL yapılan maç (ham veri tutarsız): {len(nulls)}")
+    for r in nulls:
+        c.log(f"    #{r[0]} {r[1]} {r[2]} {r[3]}-{r[4]} {r[5]}")
 
     c.log("\n== Ham veriyle rastgele karşılaştırma (tohum 43841, 12 maç)")
     raw_by_key = {}

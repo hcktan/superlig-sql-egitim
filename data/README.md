@@ -28,6 +28,7 @@ Doğrulama başarısızsa çıkış kodu 1'dir. Çıktılar `build/` altındadı
 - Veri 1958-59 .. 2019-20; 2020-21 çıkarılır (`EXCLUDED_SEASONS`).
 - Tarihler YYYY-AA-GG. `mac_id` tarih, sonra ham dosyadaki sıraya göre verilir.
 - Türetilmiş sütun yok (toplam gol, sonuç, vb.).
+- İlk yarı golü maç sonu golünden fazla olan maçlarda (ham veri hatası) `ev_gol_iy`/`dep_gol_iy` NULL yapılır; satır korunur. Kural genel: `ev_gol_iy > ev_gol OR dep_gol_iy > dep_gol`.
 - `takimlar` yalnızca veride maçı olan takımları içerir (72; Hatayspor yalnızca 2020-21'de oynadığı için yok).
 - Şüpheli ya da Wikidata'da bulunmayan değerler boş (`NULL`) bırakılır; nedeni `takimlar_kaynak.csv` → `kontrol`.
 - Renkler: Türkçe `Sarı-Lacivert`, İngilizce `Yellow-Navy Blue`.
