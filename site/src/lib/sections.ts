@@ -1,21 +1,17 @@
-// Derslerin bölümleri ("devreler"). Yalnızca görünüm içindir: ders listesinde ve ana sayfa
-// haritasında başlık olarak kullanılır. Ders numarası aralığına göre gruplanır.
+// Derslerin bölümleri ("devreler"). Her dersin bölümü content/curriculum.json'daki `section` alanından gelir;
+// burada yalnızca bölümlerin sırası ve başlık anahtarları (ui.ts) tutulur.
 import type { UIKey } from '../i18n/ui';
 
-export interface Section {
-  key: UIKey;
-  from: number;
-  to: number;
-}
+export type SectionId = 'half1' | 'half2' | 'project';
 
-export const sections: Section[] = [
-  { key: 'section.half1', from: 0, to: 6 },
-  { key: 'section.half2', from: 7, to: 12 },
-  { key: 'section.project', from: 13, to: 99 },
+export const sections: { id: SectionId; key: UIKey }[] = [
+  { id: 'half1', key: 'section.half1' },
+  { id: 'half2', key: 'section.half2' },
+  { id: 'project', key: 'section.project' },
 ];
 
-export function groupBySection<T extends { number: number }>(items: T[]) {
+export function groupBySection<T extends { section: SectionId }>(items: T[]) {
   return sections
-    .map((s) => ({ ...s, items: items.filter((i) => i.number >= s.from && i.number <= s.to) }))
+    .map((s) => ({ ...s, items: items.filter((i) => i.section === s.id) }))
     .filter((g) => g.items.length > 0);
 }

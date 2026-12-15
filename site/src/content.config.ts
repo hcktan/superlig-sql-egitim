@@ -24,6 +24,7 @@ const lessons = defineCollection({
     description: z.string().optional(),
     example: z.object({ sql: z.string(), caption: z.string().optional() }),
     exercises: z.array(exercise),
+    learned: z.array(z.string()).default([]), // ders sonu özetinde "Yeni öğrendiklerin"; boşsa kutu görünmez
   }),
 });
 
@@ -35,6 +36,7 @@ const curriculum = defineCollection({
     number: z.number().int(),
     slug: z.string(),
     title: z.object({ tr: z.string(), en: z.string() }),
+    section: z.enum(['half1', 'half2', 'project']), // bölüm ("devre"); sıra ve başlıklar src/lib/sections.ts + ui.ts
   }),
 });
 

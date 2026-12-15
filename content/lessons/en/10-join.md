@@ -2,6 +2,7 @@
 number: 10
 title: Joining tables
 description: Use JOIN to combine matches with team information, and get to know LEFT JOIN and empty values (NULL).
+learned: ["JOIN", "ON", "LEFT JOIN", "NULL", "IS NULL"]
 example:
   caption: A query that adds the home team's city next to each match. The matches table has no city; it comes from the teams table.
   sql: |

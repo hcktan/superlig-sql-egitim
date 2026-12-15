@@ -2,6 +2,7 @@
 number: 4
 title: Sıralamak ve sınırlamak
 description: ORDER BY ile sonuçları sırala, LIMIT ile ilk satırları al, DISTINCT ile tekrarları at.
+learned: ["ORDER BY", "DESC", "LIMIT", "DISTINCT"]
 example:
   caption: Ev sahibinin en çok gol attığı 5 maç. Eşit gol sayısında önce eski tarihli maç gelir.
   sql: |

@@ -2,6 +2,7 @@
 number: 3
 title: Filtering with text
 description: Filter on team names, cities and dates with =, LIKE, IN and BETWEEN.
+learned: ["LIKE", "%", "IN", "BETWEEN"]
 example:
   caption: Matches where Fenerbahçe hosted Galatasaray. Change the team names to look at another pairing.
   sql: |

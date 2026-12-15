@@ -337,6 +337,8 @@ table.result td.null { color: var(--faint); font-style: italic; font-size: 0.8re
 .recap-tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; color: var(--soft); font-size: 0.92rem; }
 .recap-tile b { display: block; color: var(--ink); font-size: 1.5rem; font-variant-numeric: tabular-nums; line-height: 1.3; }
 .recap.is-done .recap-tile:first-child { border-color: var(--acc-line); background: var(--acc-bg); }
+.recap-learned ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.recap-learned code { display: inline-block; background: var(--code); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--ink); font-weight: 600; }
 .recap-next { margin: 14px 0 0; font-weight: 600; }
 
 /* ---- Şema paneli -------------------------------------------------------- */

@@ -2,6 +2,7 @@
 number: 1
 title: Sütun seçmek
 description: SELECT ve FROM ile bir tablodan yalnızca istediğin sütunları getir.
+learned: ["SELECT", "FROM", "*"]
 example:
   caption: Her maçın ev sahibini, deplasman takımını ve skorunu getiren sorgu. Çalıştır'a bas, sonra sütunları değiştirip yeniden dene.
   sql: |

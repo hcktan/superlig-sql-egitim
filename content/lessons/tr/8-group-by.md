@@ -2,6 +2,7 @@
 number: 8
 title: Gruplamak
 description: GROUP BY ile satırları gruplara ayır, her grup için ayrı bir özet çıkar.
+learned: ["GROUP BY"]
 example:
   caption: Her sezon için bir satır. COUNT(*) artık tüm tabloyu değil, her sezonun maçlarını ayrı ayrı sayıyor.
   sql: |

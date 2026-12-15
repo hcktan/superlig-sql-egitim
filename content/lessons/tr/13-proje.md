@@ -2,6 +2,7 @@
 number: 13
 title: "Proje: Seyirci gerçekten 12. adam mı?"
 description: Fenerbahçe'nin 62 sezonluk iç saha ve deplasman karnesinden seyircisiz maçlara, öğrendiğin her şeyle tek bir soruyu araştır.
+learned: ["substr()", "||"]
 example:
   caption: Hikayenin ilk sorgusu. Fenerbahçe'nin tarafsız saha dışındaki maçları, iç saha ve deplasman olarak ikiye ayrılıyor. Metindeki diğer sorguları da buraya yapıştırıp çalıştırabilirsin.
   sql: |

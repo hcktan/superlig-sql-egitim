@@ -2,6 +2,7 @@
 number: 10
 title: Tabloları birleştirmek
 description: JOIN ile maçları takım bilgileriyle birleştir; LEFT JOIN ve boş değerleri (NULL) tanı.
+learned: ["JOIN", "ON", "LEFT JOIN", "NULL", "IS NULL"]
 example:
   caption: Her maçın yanına ev sahibi takımın şehrini getiren sorgu. maclar tablosunda şehir yok; takimlar tablosundan geliyor.
   sql: |

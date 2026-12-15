@@ -2,6 +2,7 @@
 number: 11
 title: Tarihlerle çalışmak
 description: Tarihleri karşılaştır, strftime ile yıl, ay ve gün bilgisini çıkar, iki tarih arasındaki farkı hesapla.
+learned: ["strftime()", "julianday()"]
 example:
   caption: Her takvim yılında oynanan maç sayısı. strftime('%Y', tarih) tarihten yalnızca yılı alır.
   sql: |

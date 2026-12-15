@@ -2,6 +2,7 @@
 number: 3
 title: Metinlerle filtrelemek
 description: Takım adları, şehirler ve tarihler üzerinde =, LIKE, IN ve BETWEEN ile filtre kur.
+learned: ["LIKE", "%", "IN", "BETWEEN"]
 example:
   caption: Fenerbahçe'nin kendi sahasında Galatasaray'ı ağırladığı maçlar. Takım adlarını değiştirip başka bir eşleşmeye bak.
   sql: |

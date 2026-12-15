@@ -2,6 +2,7 @@
 number: 1
 title: Selecting columns
 description: Use SELECT and FROM to pull only the columns you want out of a table.
+learned: ["SELECT", "FROM", "*"]
 example:
   caption: This query returns the home team, away team and goals of every match. Press Run, then change the columns and run it again.
   sql: |

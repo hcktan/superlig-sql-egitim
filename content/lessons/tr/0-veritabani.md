@@ -2,6 +2,7 @@
 number: 0
 title: Veri tabanı nedir?
 description: Tablo, satır ve sütun nedir; ilk sorgunu çalıştır.
+learned: ["Tablo, satır, sütun", "Sorgu"]
 example:
   caption: Bu senin ilk sorgun. Çalıştır'a bas ve `takimlar` tablosunun tamamını gör.
   sql: |

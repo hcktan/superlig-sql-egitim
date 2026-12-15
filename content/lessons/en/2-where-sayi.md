@@ -2,6 +2,7 @@
 number: 2
 title: Filtering with numbers
 description: Use WHERE to return only the rows that meet a condition, with =, >, <, AND and OR.
+learned: ["WHERE", "=, >, <", "AND", "OR"]
 example:
   caption: Matches where the home team scored 7 or more goals. Change the number and run it again.
   sql: |

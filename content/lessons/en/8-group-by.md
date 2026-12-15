@@ -2,6 +2,7 @@
 number: 8
 title: Grouping
 description: Use GROUP BY to split rows into groups and get a separate summary for each group.
+learned: ["GROUP BY"]
 example:
   caption: One row per season. COUNT(*) no longer counts the whole table; it counts each season's matches separately.
   sql: |

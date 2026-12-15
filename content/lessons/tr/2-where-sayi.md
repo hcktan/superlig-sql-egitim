@@ -2,6 +2,7 @@
 number: 2
 title: Sayılarla filtrelemek
 description: WHERE ile yalnızca bir koşula uyan satırları getir; =, >, <, AND ve OR kullan.
+learned: ["WHERE", "=, >, <", "AND", "OR"]
 example:
   caption: Ev sahibinin 7 ya da daha fazla gol attığı maçlar. Sayıyı değiştirip yeniden çalıştır.
   sql: |

@@ -2,6 +2,7 @@
 number: 7
 title: Toplama fonksiyonları
 description: COUNT, SUM, AVG, MIN ve MAX ile binlerce satırı tek bir sayıya indir.
+learned: ["COUNT()", "SUM()", "AVG()", "MIN()", "MAX()", "COUNT(DISTINCT)", "ROUND()"]
 example:
   caption: Bütün maçları tek satırda özetleyen sorgu. Her fonksiyon tüm satırlara bakıp tek bir değer döndürür.
   sql: |

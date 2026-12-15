@@ -2,6 +2,7 @@
 number: 9
 title: Grupları filtrelemek
 description: HAVING ile gruplanmış sonuçları süz; WHERE ile HAVING arasındaki farkı öğren.
+learned: ["HAVING"]
 example:
   caption: İç sahada 800'den fazla maç oynamış takımlar. HAVING, gruplar oluştuktan sonra çalışır.
   sql: |

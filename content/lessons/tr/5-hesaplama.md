@@ -2,6 +2,7 @@
 number: 5
 title: Hesaplanan sütunlar
 description: Sütunlarla toplama, çıkarma yap; AS ile sonuca yeni bir ad ver.
+learned: ["+, -", "AS"]
 example:
   caption: Her maçta atılan toplam gol. `toplam_gol` tabloda yok; sorgu onu her satır için hesaplıyor.
   sql: |

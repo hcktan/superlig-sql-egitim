@@ -2,6 +2,7 @@
 number: 11
 title: Working with dates
 description: Compare dates, pull out the year, month and day with strftime, and work out the gap between two dates.
+learned: ["strftime()", "julianday()"]
 example:
   caption: The number of matches played in each calendar year. strftime('%Y', date) takes only the year from the date.
   sql: |

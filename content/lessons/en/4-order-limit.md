@@ -2,6 +2,7 @@
 number: 4
 title: Sorting and limiting
 description: Sort results with ORDER BY, keep the first rows with LIMIT and drop repeats with DISTINCT.
+learned: ["ORDER BY", "DESC", "LIMIT", "DISTINCT"]
 example:
   caption: The 5 matches where the home team scored the most goals. When the goal counts are equal, the older match comes first.
   sql: |

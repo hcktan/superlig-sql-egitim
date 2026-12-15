@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { t, lessonUrl, homeUrl, otherLang, type Lang } from '../i18n/ui';
 import { navItems } from '../lib/lessons';
-import { groupBySection, sections } from '../lib/sections';
+import { groupBySection } from '../lib/sections';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -15,15 +15,15 @@ const first = items.find((i) => i.active);
 const W = 900;
 const H = 300;
 const ys = [150, 78, 158, 228, 140, 72, 200, 96, 214, 120, 222, 100, 180];
-const lessons = items.filter((i) => i.number < sections[2].from);
-const project = items.filter((i) => i.number >= sections[2].from);
+const lessons = items.filter((i) => i.section !== 'project');
+const project = items.filter((i) => i.section === 'project');
 const step = (765 - 115) / Math.max(lessons.length - 1, 1);
 const nodes = [
   ...lessons.map((it, i) => ({ it, x: 115 + i * step, y: ys[i % ys.length], flag: false })),
   ...project.map((it, i) => ({ it, x: 845, y: 150 + i * 60, flag: true })),
 ];
 const segs = nodes.slice(1).map((n, i) => ({ from: nodes[i], to: n }));
-const half = (nodes.find((n) => n.it.number === sections[1].from)?.x ?? 450) - step / 2;
+const half = (nodes.find((n) => n.it.section === 'half2')?.x ?? 450 + step / 2) - step / 2;
 const label = (it: (typeof items)[number]) => `${t(lang, 'nav.lesson')} ${it.number} · ${it.title}`;
 ---
 <Base lang={lang} title={t(lang, 'site.title')} description={t(lang, 'site.tagline')} altUrl={homeUrl(otherLang(lang))}>

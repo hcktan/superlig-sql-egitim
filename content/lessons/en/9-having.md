@@ -2,6 +2,7 @@
 number: 9
 title: Filtering groups
 description: Use HAVING to filter grouped results, and learn the difference between WHERE and HAVING.
+learned: ["HAVING"]
 example:
   caption: Teams that played more than 800 home matches. HAVING runs after the groups are formed.
   sql: |

@@ -2,6 +2,7 @@
 number: 6
 title: Conditional values
 description: Use CASE WHEN to make a label for every row, such as a match result written as W, D, L.
+learned: ["CASE", "WHEN", "THEN", "ELSE", "END"]
 example:
   caption: A query that says who won each match. The new column isn't in the table; CASE makes it for every row.
   sql: |

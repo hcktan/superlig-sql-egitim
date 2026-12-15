@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n/ui';
+import type { SectionId } from './sections';
 
 export type Lesson = CollectionEntry<'lessons'>;
 
@@ -16,6 +17,7 @@ export interface NavItem {
   slug: string;
   title: string;
   active: boolean;
+  section: SectionId;
   exerciseIds: string[];
 }
 
@@ -30,6 +32,7 @@ export async function navItems(lang: Lang): Promise<NavItem[]> {
       slug: w?.slug ?? c.slug,
       title: c.title[lang],
       active: !!w,
+      section: c.section,
       exerciseIds: w?.entry.data.exercises.map((e) => e.id) ?? [],
     };
   });

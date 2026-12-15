@@ -2,6 +2,7 @@
 number: 12
 title: Step-by-step queries
 description: Break a big question into small steps with subqueries, WITH and UNION ALL, and build a season's league table from scratch.
+learned: ["Subquery", "WITH", "UNION ALL"]
 example:
   caption: Fenerbahçe's 2019-20 matches, from Fenerbahçe's point of view. UNION ALL stacks the home and away matches, and WITH gives that intermediate result a name.
   sql: |

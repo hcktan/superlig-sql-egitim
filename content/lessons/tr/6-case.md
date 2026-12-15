@@ -2,6 +2,7 @@
 number: 6
 title: Koşullu değerler
 description: CASE WHEN ile her satır için bir etiket üret; maç sonucunu G, B, M olarak yaz.
+learned: ["CASE", "WHEN", "THEN", "ELSE", "END"]
 example:
   caption: Her maçı kimin kazandığını yazan sorgu. Yeni sütun tabloda yok; CASE onu her satır için üretiyor.
   sql: |

@@ -2,6 +2,7 @@
 number: 7
 title: Aggregate functions
 description: Use COUNT, SUM, AVG, MIN and MAX to boil thousands of rows down to a single number.
+learned: ["COUNT()", "SUM()", "AVG()", "MIN()", "MAX()", "COUNT(DISTINCT)", "ROUND()"]
 example:
   caption: A query that summarises all matches in one row. Each function looks at every row and returns a single value.
   sql: |

@@ -2,6 +2,7 @@
 number: 12
 title: Adım adım sorgular
 description: Alt sorgu, WITH ve UNION ALL ile büyük bir soruyu küçük adımlara böl ve bir sezonun puan tablosunu sıfırdan kur.
+learned: ["Alt sorgu", "WITH", "UNION ALL"]
 example:
   caption: Fenerbahçe'nin 2019-20 maçları, Fenerbahçe'nin gözünden. UNION ALL ev ve deplasman maçlarını alt alta ekliyor, WITH bu ara sonuca bir ad veriyor.
   sql: |

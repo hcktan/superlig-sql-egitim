@@ -2,6 +2,7 @@
 number: 5
 title: Calculated columns
 description: Add and subtract columns, and give the result a new name with AS.
+learned: ["+, -", "AS"]
 example:
   caption: Total goals in every match. `total_goals` isn't in the table; the query works it out for each row.
   sql: |
