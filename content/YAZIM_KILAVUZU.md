@@ -6,6 +6,7 @@ Bütün dersler aynı sesle yazılır. İki ayrı oturum yazıyor; bu kılavuz o
 
 - Ders: `content/lessons/tr/<slug>.md`. Slug ve başlık `content/curriculum.json` ile aynı. `curriculum.json`'u değiştirmeyin; değişiklik gerekirse rapora yazın.
 - Biçim: mevcut `content/lessons/tr/1-select.md` dosyasındaki ön bilgi (frontmatter) şeması: `number`, `title`, `description`, `example {sql, caption}`, `exercises [{id, task, hint, solution, ordered, starter}]`. Şema `site/src/content.config.ts` içinde.
+- `learned: [...]`: o derste ilk kez öğretilen SQL öğeleri ve en fazla 1–2 kavram (en fazla ~7 öğe). Ders sonundaki "Yeni öğrendiklerin" kutusunda görünür. TR ve EN listeleri aynı öğeleri aynı sırada içerir.
 - Alıştırma `id`: `"<ders>-<sıra>"` (ör. `"7-2"`). İngilizce sürüm aynı id'leri kullanacak.
 - İngilizce dosyaları bu aşamada yazmayın (ayrı aşama).
 
