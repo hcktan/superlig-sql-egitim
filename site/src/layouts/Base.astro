@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import LessonNav from '../components/LessonNav.astro';
+import { t, homeUrl, otherLang, languages, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** Diğer dildeki karşılık sayfanın adresi (dil düğmesi için). */
+  altUrl: string;
+  currentLesson?: number;
+}
+const { lang, title, description, altUrl, currentLesson } = Astro.props;
+const other = otherLang(lang);
+const siteTitle = t(lang, 'site.title');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === siteTitle ? title : `${title} · ${siteTitle}`}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="alternate" hreflang={other} href={altUrl} />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23173b2c'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23f4f1e8' stroke-width='2.5'/><path d='M16 2v28' stroke='%23f4f1e8' stroke-width='2.5'/></svg>" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
+    <header class="topbar">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="lesson-nav" aria-expanded="false" aria-label={t(lang, 'nav.menu')}>☰</button>
+      <a class="brand" href={homeUrl(lang)}>
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>{siteTitle}</span>
+      </a>
+      <a class="lang-switch" href={altUrl} hreflang={other} lang={other} aria-label={t(lang, 'lang.switchLabel')}>
+        <span aria-hidden="true">{other.toUpperCase()}</span><span class="lang-name">{languages[other]}</span>
+      </a>
+    </header>
+    <div class="shell">
+      <LessonNav lang={lang} current={currentLesson} />
+      <div class="nav-scrim" data-nav-close></div>
+      <main id="main" class="main">
+        <slot />
+        <footer class="footer">
+          <p>{t(lang, 'footer.data')} <a href="https://www.openml.org/d/43841">openml.org/d/43841</a></p>
+        </footer>
+      </main>
+    </div>
+    <script>import '../scripts/nav';</script>
+  </body>
+</html>

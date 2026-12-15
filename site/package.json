@@ -1,0 +1,24 @@
+{
+  "name": "superlig-sql",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sample-db": "node scripts/make-sample-db.mjs",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@codemirror/lang-sql": "^6.10.0",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "astro": "^7.5.1",
+    "codemirror": "^6.0.2",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@types/sql.js": "^1.16.1"
+  }
+}

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, lessonUrl, homeUrl, otherLang, type Lang } from '../i18n/ui';
+import { navItems } from '../lib/lessons';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const items = await navItems(lang);
+const first = items.find((i) => i.active);
+---
+<Base lang={lang} title={t(lang, 'site.title')} description={t(lang, 'site.tagline')} altUrl={homeUrl(otherLang(lang))}>
+  <section class="hero">
+    <h1>{t(lang, 'site.title')}</h1>
+    <p class="lede">{t(lang, 'site.tagline')}</p>
+    {first && <a class="btn btn-primary btn-lg" href={lessonUrl(lang, first.slug)}>{t(lang, 'nav.start')} →</a>}
+  </section>
+  <ol class="course-list">
+    {items.map((it) => (
+      <li class:list={[{ 'is-locked': !it.active }]}>
+        {it.active ? (
+          <a href={lessonUrl(lang, it.slug)} data-ex-ids={it.exerciseIds.join(',')}>
+            <span class="nav-num">{it.number}</span><span>{it.title}</span><span class="nav-check" aria-hidden="true">✓</span>
+          </a>
+        ) : (
+          <span><span class="nav-num">{it.number}</span><span>{it.title}</span><span class="nav-soon">{t(lang, 'nav.soon')}</span></span>
+        )}
+      </li>
+    ))}
+  </ol>
+</Base>

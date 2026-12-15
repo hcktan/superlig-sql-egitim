@@ -1,0 +1,18 @@
+---
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; sql: string; caption?: string }
+const { lang, sql, caption } = Astro.props;
+---
+<figure class="runner" data-runner data-sql={sql}>
+  <figcaption class="runner-label">
+    <span class="tag">{t(lang, 'example.title')}</span>
+    {caption && <span>{caption}</span>}
+  </figcaption>
+  <div class="editor" data-editor><pre class="editor-fallback">{sql.trim()}</pre></div>
+  <div class="actions">
+    <button type="button" class="btn btn-primary" data-run>▶ {t(lang, 'run')}</button>
+    <button type="button" class="btn btn-ghost" data-reset>{t(lang, 'reset')}</button>
+    <span class="kbd-hint">{t(lang, 'run.shortcut')}</span>
+  </div>
+  <div class="output" data-output aria-live="polite"><p class="out-note">{t(lang, 'result.placeholder')}</p></div>
+</figure>

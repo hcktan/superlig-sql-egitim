@@ -1,0 +1,11 @@
+---
+import LessonPage from '../../../components/LessonPage.astro';
+import { lessonsFor } from '../../../lib/lessons';
+
+export async function getStaticPaths() {
+  const lessons = await lessonsFor('tr');
+  return lessons.map(({ entry, slug }) => ({ params: { slug }, props: { entry, slug } }));
+}
+const { entry, slug } = Astro.props;
+---
+<LessonPage lang="tr" entry={entry} slug={slug} />

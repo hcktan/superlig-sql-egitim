@@ -1,0 +1,14 @@
+---
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<details class="schema-panel" open>
+  <summary><span class="schema-icon" aria-hidden="true">▦</span> {t(lang, 'schema.title')}</summary>
+  <div class="schema-body" data-schema-body aria-live="polite">{t(lang, 'schema.loading')}</div>
+</details>
+<script>
+  // Dar ekranda panel kapalı başlasın.
+  const d = document.querySelector<HTMLDetailsElement>('.schema-panel');
+  if (d && window.matchMedia('(max-width: 959px)').matches) d.open = false;
+</script>

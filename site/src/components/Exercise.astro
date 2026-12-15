@@ -1,0 +1,33 @@
+---
+import { t, type Lang } from '../i18n/ui';
+import { inlineMd } from '../lib/inline-md';
+interface Props {
+  lang: Lang;
+  index: number;
+  ex: { id: string; task: string; hint: string; solution: string; ordered: boolean; starter: string };
+}
+const { lang, index, ex } = Astro.props;
+const solId = `sol-${ex.id}`;
+---
+<section class="exercise" data-exercise data-id={ex.id} data-ordered={String(ex.ordered)}
+  data-solution={ex.solution} data-starter={ex.starter} aria-labelledby={`ex-${ex.id}`}>
+  <header class="exercise-head">
+    <h3 id={`ex-${ex.id}`}><span class="ex-num">{index}</span> {t(lang, 'exercise')} {index}</h3>
+    <span class="solved-badge">✓ {t(lang, 'exercise.solved')}</span>
+  </header>
+  <p class="task" set:html={inlineMd(ex.task)} />
+  {ex.ordered && <p class="order-note">↕ {t(lang, 'exercise.orderMatters')}</p>}
+  <div class="editor" data-editor></div>
+  <div class="actions">
+    <button type="button" class="btn btn-primary" data-check>▶ {t(lang, 'exercise.check')}</button>
+    <button type="button" class="btn btn-ghost" data-show-solution aria-expanded="false" aria-controls={solId}>{t(lang, 'exercise.showSolution')}</button>
+    <span class="kbd-hint">{t(lang, 'run.shortcut')}</span>
+  </div>
+  <details class="hint">
+    <summary>{t(lang, 'exercise.hint')}</summary>
+    <p set:html={inlineMd(ex.hint)} />
+  </details>
+  <pre class="solution" id={solId} data-solution-box hidden><code>{ex.solution}</code></pre>
+  <p class="feedback" data-feedback role="status"></p>
+  <div class="output" data-output aria-live="polite"></div>
+</section>

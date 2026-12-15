@@ -1,0 +1,285 @@
+/* Süper Lig ile SQL Öğren: temel stil.
+   Fikir: açık "kâğıt" zemin, koyu çim yeşili ana renk, saha çizgisi gibi ince çizgiler.
+   Takım renklerinden (sarı-lacivert, sarı-kırmızı, siyah-beyaz, bordo-mavi) bilinçli olarak kaçınıldı. */
+
+:root {
+  --paper: #f6f4ee;
+  --card: #fffdf8;
+  --ink: #1c2622;
+  --ink-soft: #4b5a53;
+  --ink-faint: #7d8a83;
+  --line: #dcd8cc;
+  --pitch: #173b2c;
+  --pitch-2: #22543e;
+  --grass: #2f8f5b;
+  --grass-tint: #e4f1e8;
+  --chalk: #f4f1e8;
+  --warn: #9a5b00;
+  --warn-tint: #fbf0dc;
+  --bad: #a3322b;
+  --bad-tint: #fbe8e5;
+  --code-bg: #eeebe1;
+  --radius: 10px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --nav-w: 260px;
+  --top-h: 56px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 var(--font);
+}
+a { color: var(--pitch-2); text-underline-offset: 2px; }
+code, pre { font-family: var(--mono); font-size: 0.9em; }
+:focus-visible { outline: 3px solid var(--grass); outline-offset: 2px; border-radius: 4px; }
+[hidden] { display: none !important; }
+
+.skip { position: absolute; left: -999px; top: 8px; background: var(--card); padding: 8px 12px; z-index: 100; }
+.skip:focus { left: 8px; }
+
+/* ---- Üst çubuk -------------------------------------------------------- */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--top-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 16px;
+  background: var(--pitch);
+  color: var(--chalk);
+  border-bottom: 3px solid var(--grass);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; letter-spacing: 0.01em; min-width: 0; }
+.brand span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-mark {
+  flex: none; width: 26px; height: 26px; border: 2px solid var(--chalk); border-radius: 50%;
+  background: linear-gradient(var(--chalk), var(--chalk)) center / 2px 100% no-repeat;
+}
+.lang-switch {
+  margin-left: auto; flex: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--chalk); text-decoration: none; font-size: 0.9rem;
+  padding: 5px 12px; border: 1px solid rgba(244, 241, 232, 0.45); border-radius: 999px;
+}
+.lang-switch:hover { background: rgba(244, 241, 232, 0.12); }
+.lang-switch span:first-child { font-weight: 700; letter-spacing: 0.06em; }
+.icon-btn {
+  appearance: none; border: 0; background: transparent; color: inherit;
+  font-size: 1.3rem; line-height: 1; width: 40px; height: 40px; border-radius: 8px; cursor: pointer;
+}
+.icon-btn:hover { background: rgba(0, 0, 0, 0.08); }
+.nav-toggle { display: none; }
+
+/* ---- Yerleşim ----------------------------------------------------------- */
+.shell { display: grid; grid-template-columns: var(--nav-w) minmax(0, 1fr); min-height: calc(100vh - var(--top-h)); }
+.main { padding: 32px clamp(16px, 4vw, 48px) 24px; min-width: 0; }
+
+/* ---- Ders listesi -------------------------------------------------------- */
+.lesson-nav {
+  position: sticky; top: var(--top-h); align-self: start;
+  height: calc(100vh - var(--top-h)); overflow-y: auto;
+  border-right: 1px solid var(--line);
+  padding: 20px 12px 32px;
+  background: var(--paper);
+}
+.lesson-nav-head { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 8px; }
+.lesson-nav h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); margin: 0; }
+.nav-close { display: none; }
+.lesson-nav ol, .course-list { list-style: none; margin: 0; padding: 0; }
+.nav-item {
+  display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px;
+  padding: 7px 8px; border-radius: 8px;
+  color: var(--ink); text-decoration: none; font-size: 0.95rem; line-height: 1.3;
+}
+a.nav-item:hover { background: var(--grass-tint); }
+.nav-item.is-current { background: var(--pitch); color: var(--chalk); }
+.nav-item.is-current .nav-num { border-color: var(--chalk); color: var(--chalk); }
+.nav-item.is-locked { color: var(--ink-faint); }
+.nav-num {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none;
+  border: 1.5px solid var(--line); border-radius: 50%;
+  font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-soft);
+}
+.nav-soon { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); }
+.nav-check { visibility: hidden; color: var(--grass); font-weight: 700; }
+.is-done .nav-check { visibility: visible; }
+.nav-item.is-current .nav-check { color: #9fe0b7; }
+.nav-scrim { display: none; }
+
+/* ---- Ana sayfa ----------------------------------------------------------- */
+.hero { max-width: 760px; padding: 24px 0 32px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 12px; color: var(--pitch); }
+.course-list { max-width: 760px; display: grid; gap: 8px; }
+.course-list li > a, .course-list li > span {
+  display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center;
+  padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  color: var(--ink); text-decoration: none;
+}
+.course-list li > a:hover { border-color: var(--grass); }
+.course-list li.is-locked > span { color: var(--ink-faint); background: transparent; border-style: dashed; }
+
+/* ---- Ders sayfası -------------------------------------------------------- */
+.lesson { max-width: 1180px; }
+.sample-banner {
+  margin: 0 0 20px; padding: 10px 14px; border-radius: var(--radius);
+  background: var(--warn-tint); color: var(--warn); border: 1px solid #ecd3a4; font-size: 0.92rem;
+}
+.lesson-head { margin-bottom: 24px; max-width: 760px; }
+.eyebrow { margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grass); }
+.lesson-head h1 { margin: 4px 0 8px; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.15; color: var(--pitch); }
+.lede { margin: 0; font-size: 1.1rem; color: var(--ink-soft); }
+
+.lesson-grid { display: grid; grid-template-columns: minmax(0, 760px) minmax(240px, 300px); gap: 40px; align-items: start; }
+.lesson-aside { position: sticky; top: calc(var(--top-h) + 20px); }
+
+.prose h2 { font-size: 1.35rem; margin: 2em 0 0.5em; color: var(--pitch); }
+.prose p, .prose ul { margin: 0 0 1em; }
+.prose li { margin: 0.2em 0; }
+.prose :not(pre) > code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+.prose pre {
+  background: var(--pitch); color: var(--chalk); padding: 14px 16px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.5;
+}
+.prose pre code { background: none !important; color: inherit; }
+.prose pre span { color: inherit !important; }
+.prose blockquote {
+  margin: 1.5em 0; padding: 10px 16px; border-left: 4px solid var(--grass);
+  background: var(--grass-tint); border-radius: 0 var(--radius) var(--radius) 0; color: var(--ink-soft);
+}
+.prose blockquote p:last-child { margin-bottom: 0; }
+
+/* ---- Editör + sonuç kartları ------------------------------------------------ */
+.runner, .exercise {
+  margin: 28px 0; padding: 16px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+}
+.runner-label { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: baseline; margin: 0 0 12px; color: var(--ink-soft); font-size: 0.95rem; }
+.tag {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--pitch); color: var(--chalk); padding: 2px 8px; border-radius: 999px;
+}
+.editor { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.editor .cm-editor { font-size: 15px; min-height: 76px; }
+.editor .cm-editor.cm-focused { outline: none; }
+.editor:focus-within { border-color: var(--grass); box-shadow: 0 0 0 3px var(--grass-tint); }
+.editor .cm-scroller { font-family: var(--mono); line-height: 1.55; }
+.editor .cm-gutters { background: #faf8f2; border-right: 1px solid var(--line); color: var(--ink-faint); }
+.editor-fallback { margin: 0; padding: 8px 12px; white-space: pre-wrap; min-height: 76px; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.btn {
+  appearance: none; cursor: pointer; font: inherit; font-size: 0.95rem; font-weight: 600;
+  padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; min-height: 40px;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary { background: var(--grass); color: #fff; }
+.btn-primary:hover { background: var(--pitch-2); }
+.btn-ghost { background: transparent; color: var(--ink-soft); border-color: var(--line); }
+.btn-ghost:hover { background: var(--paper); color: var(--ink); }
+.btn-lg { padding: 12px 22px; font-size: 1.05rem; margin-top: 20px; }
+.kbd-hint { margin-left: auto; font-size: 0.78rem; color: var(--ink-faint); }
+
+.output { margin-top: 12px; }
+.output:empty { display: none; }
+.out-meta { margin: 0 0 6px; font-size: 0.8rem; font-weight: 600; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; }
+.out-note { margin: 0; color: var(--ink-faint); font-size: 0.92rem; }
+.table-wrap { overflow: auto; max-height: 420px; border: 1px solid var(--line); border-radius: 8px; }
+table.result { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+table.result th, table.result td { padding: 6px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid #ece9df; }
+table.result th {
+  position: sticky; top: 0; background: #f1eee4; font-family: var(--mono); font-weight: 600; font-size: 0.82rem; color: var(--pitch);
+}
+table.result tbody tr:nth-child(even) { background: #fbfaf5; }
+table.result td.num { text-align: right; }
+table.result td.null { color: var(--ink-faint); font-style: italic; font-size: 0.8rem; }
+
+.output.is-error { background: var(--bad-tint); border: 1px solid #efc2bc; border-radius: 8px; padding: 12px 14px; }
+.err-title { margin: 0 0 4px; font-weight: 700; color: var(--bad); }
+.err-text { margin: 0 0 6px; }
+.err-raw { margin: 0; font-size: 0.82rem; color: var(--ink-soft); }
+.err-raw code { word-break: break-word; }
+
+/* ---- Alıştırmalar -------------------------------------------------------- */
+.exercises { margin-top: 48px; }
+.exercises-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; border-bottom: 2px solid var(--pitch); padding-bottom: 6px; }
+.exercises-head h2 { margin: 0; color: var(--pitch); font-size: 1.5rem; }
+.progress { font-size: 0.9rem; color: var(--ink-soft); }
+.exercise-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.exercise h3 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+.ex-num {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--pitch); color: var(--chalk); font-size: 0.85rem;
+}
+.solved-badge { display: none; font-size: 0.82rem; font-weight: 700; color: var(--grass); background: var(--grass-tint); padding: 3px 10px; border-radius: 999px; }
+.exercise.is-solved { border-color: #a9d3b8; }
+.exercise.is-solved .solved-badge { display: inline-block; }
+.exercise.is-solved .ex-num { background: var(--grass); }
+.task { margin: 10px 0 12px; }
+.task code, .hint code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+.order-note { margin: -4px 0 12px; font-size: 0.88rem; color: var(--warn); }
+.hint { margin-top: 10px; font-size: 0.95rem; }
+.hint summary { cursor: pointer; color: var(--pitch-2); font-weight: 600; width: fit-content; }
+.hint p { margin: 6px 0 0; padding: 8px 12px; background: var(--paper); border-radius: 8px; }
+.solution { margin: 10px 0 0; padding: 10px 14px; background: var(--pitch); color: var(--chalk); border-radius: 8px; overflow-x: auto; white-space: pre-wrap; }
+.feedback { margin: 12px 0 0; font-weight: 600; }
+.feedback:empty { display: none; }
+.feedback.is-good { color: var(--grass); }
+.feedback.is-good::before { content: '✓ '; }
+.feedback.is-bad { color: var(--warn); }
+
+/* ---- Şema paneli -------------------------------------------------------- */
+.schema-panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.schema-panel summary {
+  cursor: pointer; list-style: none; padding: 12px 16px; font-weight: 700; color: var(--chalk); background: var(--pitch);
+  display: flex; align-items: center; gap: 8px;
+}
+.schema-panel summary::-webkit-details-marker { display: none; }
+.schema-panel summary::after { content: '▾'; margin-left: auto; transition: transform 0.15s; }
+.schema-panel:not([open]) summary::after { transform: rotate(-90deg); }
+.schema-body { padding: 8px 16px 14px; font-size: 0.9rem; color: var(--ink-soft); max-height: calc(100vh - var(--top-h) - 120px); overflow-y: auto; }
+.schema-table + .schema-table { border-top: 1px dashed var(--line); }
+.schema-name { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0 4px; }
+.schema-name code { font-weight: 700; color: var(--pitch); font-size: 1rem; }
+.schema-count { font-size: 0.78rem; color: var(--ink-faint); }
+.schema-cols { list-style: none; margin: 0 0 8px; padding: 0; }
+.schema-cols li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0 2px 10px; border-left: 2px solid var(--grass-tint); }
+.schema-cols code { color: var(--ink); }
+.schema-type { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-faint); }
+
+/* ---- Sayfa altı -------------------------------------------------------- */
+.pager { display: flex; justify-content: space-between; gap: 16px; margin: 40px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.footer { max-width: 760px; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--ink-faint); }
+
+/* ---- Duyarlı yerleşim ---------------------------------------------------- */
+@media (max-width: 1199px) {
+  .lesson-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lesson-aside { position: static; order: -1; margin-bottom: 8px; }
+  .schema-body { max-height: none; }
+}
+@media (max-width: 959px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .nav-toggle { display: inline-block; margin-left: -8px; }
+  .lesson-nav {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 50; height: 100%;
+    width: min(320px, 85vw); transform: translateX(-100%); transition: transform 0.2s ease;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+  }
+  .nav-close { display: inline-block; }
+  .nav-open .lesson-nav { transform: none; }
+  .nav-open .nav-scrim { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(20, 30, 25, 0.4); }
+  .main { padding-top: 20px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .lang-name { display: none; }
+  .runner, .exercise { padding: 12px; margin-left: -4px; margin-right: -4px; }
+  .kbd-hint { display: none; }
+  .btn { flex: 1 1 auto; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

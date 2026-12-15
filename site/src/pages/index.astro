@@ -1,0 +1,20 @@
+---
+import { url } from '../i18n/ui';
+// Kök adres: tarayıcı dili İngilizce ise /en/, değilse /tr/ (varsayılan Türkçe).
+const tr = url('tr/');
+const en = url('en/');
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Süper Lig ile SQL Öğren</title>
+    <meta http-equiv="refresh" content={`0; url=${tr}`} />
+    <script is:inline define:vars={{ tr, en }}>
+      var l = (navigator.language || '').toLowerCase();
+      location.replace(l.startsWith('tr') || !l.startsWith('en') ? tr : en);
+    </script>
+  </head>
+  <body><p><a href={tr}>Türkçe</a> · <a href={en}>English</a></p></body>
+</html>

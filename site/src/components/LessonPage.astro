@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import SchemaPanel from './SchemaPanel.astro';
+import SqlRunner from './SqlRunner.astro';
+import Exercise from './Exercise.astro';
+import { render } from 'astro:content';
+import { t, ui, dbUrl, lessonUrl, homeUrl, otherLang, type Lang } from '../i18n/ui';
+import { navItems, type Lesson } from '../lib/lessons';
+
+interface Props { lang: Lang; entry: Lesson; slug: string }
+const { lang, entry, slug } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+// Diğer dilde aynı numaralı ders varsa oraya, yoksa o dilin ana sayfasına git.
+const other = otherLang(lang);
+const otherItems = await navItems(other);
+const twin = otherItems.find((i) => i.number === d.number && i.active);
+const altUrl = twin ? lessonUrl(other, twin.slug) : homeUrl(other);
+
+const items = (await navItems(lang)).filter((i) => i.active);
+const idx = items.findIndex((i) => i.number === d.number);
+const prev = items[idx - 1];
+const next = items[idx + 1];
+---
+<Base lang={lang} title={d.title} description={d.description} altUrl={altUrl} currentLesson={d.number}>
+  <div class="lesson" data-lesson data-lang={lang} data-db={dbUrl(lang)}>
+    <div class="sample-banner" data-sample-banner hidden>
+      <strong>{t(lang, 'db.sample')}</strong> <span data-sample-text></span>
+    </div>
+
+    <header class="lesson-head">
+      <p class="eyebrow">{t(lang, 'nav.lesson')} {d.number}</p>
+      <h1>{d.title}</h1>
+      {d.description && <p class="lede">{d.description}</p>}
+    </header>
+
+    <div class="lesson-grid">
+      <div class="lesson-body">
+        <article class="prose"><Content /></article>
+        <SqlRunner lang={lang} sql={d.example.sql} caption={d.example.caption} />
+
+        <section class="exercises" aria-labelledby="ex-title">
+          <div class="exercises-head">
+            <h2 id="ex-title">{t(lang, 'exercises.title')}</h2>
+            <span class="progress" data-progress></span>
+          </div>
+          {d.exercises.map((ex, i) => <Exercise lang={lang} index={i + 1} ex={ex} />)}
+        </section>
+
+        {(prev || next) && <nav class="pager" aria-label={t(lang, 'nav.lessons')}>
+          {prev ? <a href={lessonUrl(lang, prev.slug)}>← {prev.title}</a> : <span />}
+          {next && <a href={lessonUrl(lang, next.slug)}>{next.title} →</a>}
+        </nav>}
+      </div>
+      <aside class="lesson-aside">
+        <SchemaPanel lang={lang} />
+      </aside>
+    </div>
+  </div>
+  <script type="application/json" id="ui-strings" set:html={JSON.stringify(ui[lang]).replace(/</g, '\\u003c')} />
+  <script>import '../scripts/lesson';</script>
+</Base>
