@@ -1,9 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Barındırma henüz belli değil. Site bir alt klasörde yayınlanacaksa `base` ayarlayın
-// (ör. base: '/superlig-sql'); tüm iç bağlantılar ve veri tabanı yolları buna uyar.
+// GitHub Pages: https://hcktan.github.io/superlig-sql-egitim/
+// Kendi alan adı bağlanınca `site` değişir ve `base` '/' olur.
 export default defineConfig({
+  site: 'https://hcktan.github.io',
+  base: '/superlig-sql-egitim',
   output: 'static',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
