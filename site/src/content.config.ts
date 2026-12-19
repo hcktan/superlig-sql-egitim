@@ -40,4 +40,13 @@ const curriculum = defineCollection({
   }),
 });
 
-export const collections = { lessons, curriculum };
+// Tek sayfalık metinler (ör. ana sayfadaki giriş): pages/<dil>/<ad>.md  →  id: "<dil>/<ad>"
+// Bir dilde dosya yoksa o dilde ilgili bölüm hiç gösterilmez.
+const pages = defineCollection({
+  loader: glob({ pattern: '*/*.md', base: `${CONTENT_DIR}/pages` }),
+  schema: z.object({
+    title: z.string(),
+  }),
+});
+
+export const collections = { lessons, curriculum, pages };

@@ -3,12 +3,17 @@ import Base from '../layouts/Base.astro';
 import { t, lessonUrl, homeUrl, otherLang, type Lang } from '../i18n/ui';
 import { navItems } from '../lib/lessons';
 import { groupBySection } from '../lib/sections';
+import { getCollection, render } from 'astro:content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const items = await navItems(lang);
 const groups = groupBySection(items);
 const first = items.find((i) => i.active);
+
+// Giriş metni: content/pages/<dil>/giris.md. O dilde yoksa bölüm gösterilmez.
+const [intro] = await getCollection('pages', (e) => e.id === `${lang}/giris`);
+const Intro = intro ? (await render(intro)).Content : null;
 
 // ---- Taktik tahtası: dersler silik bir saha çizimi üzerinde, birbirine "pas veren" düğümler.
 // Koordinatlar 900×300'lük bir tahtaya göre. Son bölüm (proje) sağdaki ceza sahasında bayrakla gösterilir.
@@ -33,6 +38,13 @@ const label = (it: (typeof items)[number]) => `${t(lang, 'nav.lesson')} ${it.num
       <p class="lede">{t(lang, 'site.tagline')}</p>
       {first && <a class="btn btn-primary btn-lg" href={lessonUrl(lang, first.slug)} data-continue-btn>{t(lang, 'nav.start')} →</a>}
     </section>
+
+    {intro && Intro && (
+      <section class="intro" aria-labelledby="intro-title">
+        <h2 id="intro-title">{intro.data.title}</h2>
+        <div class="prose intro-body"><Intro /></div>
+      </section>
+    )}
 
     <figure class="board-wrap">
       <div class="board">

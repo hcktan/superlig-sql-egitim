@@ -180,6 +180,13 @@ a.nav-item:hover { background: var(--bg); color: var(--ink); }
 .home { max-width: 1100px; }
 .hero { max-width: 760px; padding: 16px 0 24px; }
 .hero h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: 0 0 10px; }
+.intro { margin: 0 0 28px; padding: clamp(20px, 3vw, 32px) clamp(18px, 4vw, 40px); background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.intro > h2 { margin: 0 0 12px; font-size: clamp(1.4rem, 3vw, 1.7rem); line-height: 1.2; }
+.intro-body { max-width: 68ch; font-size: 1.04rem; line-height: 1.7; }
+.intro-body h2 { font-size: 1.12rem; margin: 1.6em 0 0.4em; color: var(--ink); }
+.intro-body > :first-child { margin-top: 0; }
+.intro-body > :last-child { margin-bottom: 0; }
+.intro-body strong { color: var(--ink); }
 .board-wrap { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
 .board { background: var(--pitch); border-radius: 10px; }
 .board svg { display: block; width: 100%; height: auto; }

@@ -1,10 +1,10 @@
 ---
 number: 0
 title: Veri tabanı nedir?
-description: Tablo, satır ve sütun nedir; ilk sorgunu çalıştır.
-learned: ["Tablo, satır, sütun", "Sorgu"]
+description: Veri, tablo, satır, sütun, veri tabanı ve SQL nedir; ilk sorgunu çalıştır.
+learned: ["Veri tabanı", "Tablo, satır, sütun", "SQL ve sorgu", "Sonuç tablosu"]
 example:
-  caption: Bu senin ilk sorgun. Çalıştır'a bas ve `takimlar` tablosunun tamamını gör.
+  caption: Bu senin ilk sorgun. Çalıştır'a bas ve `takimlar` tablosunun tamamını gör. Sonucun üstünde kaç satır geldiği yazar.
   sql: |
     SELECT * FROM takimlar;
 exercises:
@@ -15,61 +15,118 @@ exercises:
     ordered: false
     starter: "SELECT * FROM takimlar;"
   - id: "0-2"
-    task: "Şimdi aynı sorguyu **`maclar`** tablosu için yaz: bütün maçları getir."
-    hint: "Örnekteki sorguda yalnızca tablo adını değiştir: `takimlar` yerine `maclar`."
+    task: "Şimdi aynı sorguyu **`maclar`** tablosu için çalıştır: editördeki sorguda yalnızca tablo adını değiştir ve bütün maçları getir."
+    hint: "`takimlar` kelimesini sil, yerine `maclar` yaz: `SELECT * FROM maclar;`"
     solution: "SELECT * FROM maclar;"
     ordered: false
     starter: "SELECT * FROM takimlar;"
 ---
 
-1959'dan 2020'ye kadar Süper Lig'de oynanan her maçın skorunu bir yere yazmak istesen nereye
-yazardın? Muhtemelen bir hesap tablosuna: her maça bir satır, tarih, takımlar ve goller için de
-birer sütun. Veri tabanı tam olarak bunu yapar, yalnızca çok daha büyük ölçekte ve çok daha hızlı.
+## Bu derste ne öğreneceksin?
 
-## Tablo, satır, sütun
+- **Veri**, **tablo**, **satır** ve **sütun** ne demek.
+- **Veri tabanı** nedir ve bir hesap tablosundan farkı ne.
+- **SQL** nedir, **sorgu** ne demek.
+- Bu sitedeki iki tablo hangileri.
+- İlk sorgunu nasıl yazar, çalıştırır ve sonucunu okursun.
 
-Bir **veri tabanı (database)**, düzenli bilgilerin tutulduğu bir yerdir. Bilgiler
-**tablolarda (table)** durur. Bu sitede iki tablo var:
+Hiçbir şey bilmediğini varsayarak başlıyoruz. Acele etme; buradaki kavramlar bütün derslerin
+temeli.
 
-- `maclar`: Süper Lig'de oynanmış maçlar.
-- `takimlar`: bu maçlarda oynamış takımlar.
+## Veri
 
-Her tablo **satırlardan (row)** ve **sütunlardan (column)** oluşur:
+**Veri (data)**, kaydedilmiş bilgi parçasıdır. "21 Şubat 1959'da Fenerbahçe, MKE Ankaragücü'nü
+3-1 yendi" cümlesinde birkaç veri var: bir tarih, iki takım adı, iki gol sayısı. Bir maçı
+anlatmak için hep aynı bilgilere ihtiyaç duyarız. Bu yüzden onları düzenli biçimde yazmak işimizi
+kolaylaştırır.
 
-- Bir **satır** tek bir kayıttır. `maclar` tablosunda her satır bir maçtır.
-- Bir **sütun** o kaydın bir özelliğidir: maçın tarihi, ev sahibi takım, atılan goller gibi.
-  Her sütunun bir adı vardır, örneğin `tarih` ya da `ev_sahibi`.
+## Tablo
 
-Hangi tabloların ve sütunların olduğunu sayfadaki **Tablolar** panelinden her zaman görebilirsin.
+Maçları düzenli yazmanın en doğal yolu bir **tablo (table)**: tıpkı bir hesap tablosu ya da
+gazetedeki fikstür listesi gibi. Her maç için bir satır açarsın, her bilgi için de bir sütun.
+
+| tarih | ev_sahibi | deplasman | ev_gol | dep_gol |
+|---|---|---|---|---|
+| 1959-02-21 | Gençlerbirliği | Adalet | 1 | 1 |
+| 1959-02-21 | Fenerbahçe | MKE Ankaragücü | 3 | 1 |
+
+Bu iki satır, bu sitedeki `maclar` tablosundan alındı (tablonun bütün sütunları değil, beşi).
+
+## Satır ve sütun
+
+- Bir **satır (row)** tek bir kayıttır. `maclar` tablosunda her satır bir maçtır.
+- Bir **sütun (column)** her kaydın aynı özelliğidir: tarih, ev sahibi, goller. Her sütunun bir
+  **adı** vardır, örneğin `ev_sahibi` ya da `ev_gol`. Sorgu yazarken sütunlara bu adlarla
+  seslenirsin. Adlarda Türkçe karakter ve boşluk yok, kelimeler alt çizgiyle ayrılmış.
+
+Bir sütundaki bütün değerler aynı **türdendir (type)**:
+
+- **Sayı**: `ev_gol` sütununda 0, 1, 3 gibi tam sayılar var.
+- **Metin**: `ev_sahibi` sütununda "Fenerbahçe" gibi takım adları var.
+- **Tarih**: `tarih` sütununda maçın günü var. Bu veri tabanında tarihler yıl-ay-gün sırasıyla,
+  metin olarak yazılır: `1959-02-21`.
+
+Bazen bir hücre boştur, çünkü o bilgi elimizde yoktur. Veri tabanında boş değere **NULL** denir.
+Örneğin `takimlar` tablosunda çoğu takımın renkleri boş.
+
+## Veri tabanı
+
+Bir **veri tabanı (database)**, birbiriyle ilgili tabloların bir arada tutulduğu yerdir. Bir
+hesap tablosu dosyasındaki sekmeleri düşün: her sekme bir tablo. Ama veri tabanı birkaç önemli
+noktada farklıdır:
+
+- **Büyüklük**: milyonlarca satırı da rahatça taşır ve içinde hızla arama yapar.
+- **Tutarlılık**: her sütunun türü bellidir; sayı sütununa yanlışlıkla bir kelime yazılmaz.
+- **Soru sorma**: aynı veriye birçok kişi ve program aynı anda soru sorabilir. Veriyi kaydırarak
+  aramazsın; ne istediğini söylersin, veri tabanı bulur.
 
 ## SQL ve sorgu
 
-Veri tabanıyla **SQL** adlı bir dille konuşuruz. Veri tabanına sorduğun her soruya
-**sorgu (query)** denir. Sorgunu yazar, çalıştırırsın; veri tabanı da sana bir sonuç tablosu
-gönderir.
+**SQL**, veri tabanına soru sorma dilidir. Veri tabanına yazdığın her soruya **sorgu (query)**
+denir. SQL'in güzel yanı şu: **ne istediğini** söylersin, **nasıl bulunacağını** veri tabanı
+halleder. Hangi satırlara hangi sırayla bakılacağını sen düşünmezsin.
 
-İlk sorgun şu:
+Bir sorguyu çalıştırdığında veri tabanı sana bir **sonuç tablosu (result)** gönderir. Sonuç da
+satır ve sütunlardan oluşur, yani yine bir tablodur.
+
+## Bu sitenin tabloları
+
+Bu sitedeki veri tabanında iki tablo var:
+
+- `maclar`: 1958-59'dan 2019-20'ye kadar Süper Lig'de oynanan 17.898 maç.
+- `takimlar`: bu maçlarda yer alan 72 takım; adı, şehri, kuruluş yılı ve renkleri.
+
+Sayfadaki **Tablolar** panelinde her tablonun sütun adlarını, türlerini ve kaç satır olduğunu
+görebilirsin. Türler İngilizce yazılır: `integer` tam sayı, `text` metin demek (tarihler de
+`text`). Sorgu yazarken bir sütunun adını unutursan oraya bak.
+
+## İlk sorgun
+
+Aşağıdaki örnek editörde şu sorgu yazılı:
 
 ```sql
 SELECT * FROM takimlar;
 ```
 
-Bunu şimdilik "`takimlar` tablosundaki her şeyi getir" diye oku. `SELECT` "getir" demek,
-`*` "bütün sütunlar" demek, `FROM takimlar` ise "`takimlar` tablosundan" demek. Bir sonraki
-derste her parçayı ayrıntılı göreceğiz.
+Şimdilik "`takimlar` tablosundaki her şeyi getir" diye okuyabilirsin. Kelimelerin tek tek ne
+yaptığını bir sonraki derste göreceğiz.
 
-Aşağıdaki örneği çalıştır. Sonuçta her takım bir satır olarak gelecek: adı, şehri, kuruluş yılı
-ve renkleri. Bazı hücrelerin boş olduğunu göreceksin. Bu bilgiyi kaynağımızda bulamadık;
-veri tabanında boş değere **NULL** denir.
+**Çalıştır** düğmesine bas. Editörün altında sonuç tablosu belirecek: her takım bir satır, adı,
+şehri, kuruluş yılı ve renkleri sütunlarda. Sonucun hemen üstünde kaç satır geldiği yazar; burada
+72 satır, yani 72 takım. Çok satırlı sonuçlarda sayfa yalnızca ilk 200 satırı gösterir ve toplamı
+ayrıca yazar.
 
-## Alıştırmalar nasıl çalışır?
+Sorguyu değiştirip yeniden çalıştırmaktan çekinme. Bir şeyi bozamazsın: veri tabanı her sayfa
+açılışında baştan yüklenir.
+
+## Alıştırmalar
 
 Her dersin sonunda alıştırmalar var. Sorgunu editöre yaz ve **Çalıştır ve kontrol et**
-düğmesine bas: sonucu görür, doğru olup olmadığını öğrenirsin. Kontrol, yazdığın metne değil sorgunun
-**sonucuna** bakar: aynı sonucu veren farklı bir sorgu da doğru sayılır. Takılırsan ipucuna bak.
+düğmesine bas: sonucu görür, doğru olup olmadığını öğrenirsin. Kontrol, yazdığın metne değil
+sorgunun **sonucuna** bakar. Takılırsan ipucuna bak.
 
 ## Biliyor muydun?
 
-`maclar` tablosunda **17.898** maç var, `takimlar` tablosunda **72** takım. Yani bu veri setindeki
-62 sezonda ligde 72 farklı takım adı yer almış. `maclar` tablosunu çalıştırdığında sayfa yalnızca ilk
-200 satırı gösterir; toplam satır sayısını sonucun altında görebilirsin.
+`maclar` tablosundaki ilk maçlar 21 Şubat 1959'da oynanmış: o gün 1. haftanın altı maçı var.
+Yukarıdaki tablodaki iki satır da o günden. 0-2 alıştırmasında `maclar` tablosunu açtığında ilk
+satırlarda bunları göreceksin.
